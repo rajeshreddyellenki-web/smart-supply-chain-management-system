@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Supply Chain Management System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>Smart Supply Chain Management System</h1></header>
+  <main>
+    <p id="message" role="status"></p>
+    <section id="summary" class="cards"></section>
+
+    <section>
+      <h2>Inventory and Smart Reorder</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Product</th><th>Supplier</th><th>Stock</th><th>Daily demand</th>
+          <th>Days left</th><th>Incoming</th><th>Reorder point</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="products"></tbody>
+      </table></div>
+    </section>
+
+    <div class="forms">
+      <form data-url="/api/sales">
+        <h2>Record Sale</h2>
+        <select name="product_id" class="product-list" required></select>
+        <input name="quantity" type="number" min="1" placeholder="Quantity" required>
+        <button>Save sale</button>
+      </form>
+      <form data-url="/api/orders">
+        <h2>Place Order</h2>
+        <select name="product_id" class="product-list" required></select>
+        <input name="quantity" type="number" min="1" placeholder="Quantity" required>
+        <button>Order</button>
+      </form>
+      <form data-url="/api/products">
+        <h2>Add Product</h2>
+        <input name="name" placeholder="Product name" required>
+        <input name="stock" type="number" min="0" placeholder="Opening stock" required>
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price (Rs)" required>
+        <select name="supplier_id" id="supplier-list" required></select>
+        <button>Add product</button>
+      </form>
+      <form data-url="/api/suppliers">
+        <h2>Add Supplier</h2>
+        <input name="name" placeholder="Supplier name" required>
+        <input name="contact" placeholder="Email or phone">
+        <input name="lead_time_days" type="number" min="0" placeholder="Delivery time (days)" required>
+        <button>Add supplier</button>
+      </form>
+    </div>
+
+    <section>
+      <h2>Orders and Shipment Tracking</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>ID</th><th>Product</th><th>Qty</th><th>Ordered on</th>
+          <th>Expected</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table></div>
+    </section>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
